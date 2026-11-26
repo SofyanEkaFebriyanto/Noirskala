@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/SofyanEkaFebriyanto/Noirskala/db"
+	"github.com/SofyanEkaFebriyanto/Noirskala/guard"
+	"github.com/SofyanEkaFebriyanto/Noirskala/intercept"
 	"github.com/Autumn-27/norma/agentcore"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/permission"

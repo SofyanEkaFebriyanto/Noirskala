@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/SofyanEkaFebriyanto/Noirskala/db"
+	"github.com/SofyanEkaFebriyanto/Noirskala/traffic"
 )
 
 type Store struct {

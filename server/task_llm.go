@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/llmrec"
+	"github.com/SofyanEkaFebriyanto/Noirskala/agent"
+	"github.com/SofyanEkaFebriyanto/Noirskala/db"
+	"github.com/SofyanEkaFebriyanto/Noirskala/llmrec"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
 )

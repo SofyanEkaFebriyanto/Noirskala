@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/SofyanEkaFebriyanto/Noirskala/db"
 )
 
 // TestChatUnavailableReasonDistinguishesStates pins the operator-facing message

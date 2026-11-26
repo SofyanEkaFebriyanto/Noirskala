@@ -16,10 +16,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/selfupdate"
-	"github.com/Autumn-27/artex/server"
+	"github.com/SofyanEkaFebriyanto/Noirskala/agent"
+	"github.com/SofyanEkaFebriyanto/Noirskala/config"
+	"github.com/SofyanEkaFebriyanto/Noirskala/selfupdate"
+	"github.com/SofyanEkaFebriyanto/Noirskala/server"
 )
 
 // version is the build version, injected at release time via
