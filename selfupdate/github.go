@@ -16,7 +16,7 @@ import (
 const Repo = "Hinln/ARTEX"
 
 // GitHubTokenEnv 只由后端进程读取，不通过前端或配置 API 传递令牌。
-const GitHubTokenEnv = "ARTEX_UPDATE_GITHUB_TOKEN"
+const GitHubTokenEnv = "NOIRSKALA_UPDATE_GITHUB_TOKEN"
 
 // latestURL 是 GitHub 的"最新正式版"接口。它会自动跳过 prerelease 和 draft。
 const latestURL = "https://api.github.com/repos/" + Repo + "/releases/latest"

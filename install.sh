@@ -62,15 +62,15 @@ install_local(){
       ensure_docker
       local pw; pw="$(ask 'Postgres 密码（回车随机）' "$(rand)")"
       docker run -d --name artex-pg -p 5432:5432 \
-        -e POSTGRES_USER=artex -e POSTGRES_PASSWORD="$pw" -e POSTGRES_DB=artex \
+        -e POSTGRES_USER=noirskala -e POSTGRES_PASSWORD="$pw" -e POSTGRES_DB=noirskala \
         -v artex-pg:/var/lib/postgresql/data postgres:16-alpine
-      DB_HOST=127.0.0.1 DB_PORT=5432 DB_USER=artex DB_PASS="$pw" DB_NAME=artex DB_SSL=disable ;;
+      DB_HOST=127.0.0.1 DB_PORT=5432 DB_USER=noirskala DB_PASS="$pw" DB_NAME=noirskala DB_SSL=disable ;;
     *)
       DB_HOST="$(ask '数据库地址' 127.0.0.1)"
       DB_PORT="$(ask '端口' 5432)"
-      DB_USER="$(ask '账号' artex)"
+      DB_USER="$(ask '账号' noirskala)"
       DB_PASS="$(ask '密码' '')"
-      DB_NAME="$(ask '数据库名' artex)"
+      DB_NAME="$(ask '数据库名' noirskala)"
       DB_SSL="$(ask 'sslmode (disable/require)' disable)" ;;
   esac
 
