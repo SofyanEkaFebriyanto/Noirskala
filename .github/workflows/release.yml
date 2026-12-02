@@ -64,7 +64,7 @@ jobs:
           ./build.sh --target "${NOIRSKALA_TARGET_OS}/${NOIRSKALA_TARGET_ARCH}"
       - name: Smoke test Linux amd64 binary
         if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
-        run: dist/artex-linux-amd64/artex -h
+        run: dist/noirskala-linux-amd64/noirskala -h
       - uses: actions/upload-artifact@v4
         with:
           name: pkg-${{ matrix.goos }}-${{ matrix.goarch }}
@@ -74,7 +74,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bin-linux-${{ matrix.goarch }}
-          path: dist/artex-linux-${{ matrix.goarch }}/artex
+          path: dist/noirskala-linux-${{ matrix.goarch }}/noirskala
 
   # ③ 汇总所有 zip → 创建 GitHub Release
   release:
@@ -120,7 +120,7 @@ jobs:
       - uses: docker/metadata-action@v5
         id: meta
         with:
-          images: autumn27/artex
+          images: noirskala/noirskala
           tags: |
             type=ref,event=tag
             type=raw,value=latest
