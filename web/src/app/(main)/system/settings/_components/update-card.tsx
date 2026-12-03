@@ -1,4 +1,5 @@
 "use client";
+import { t as __tr } from "@/lib/i18n";
 
 import * as React from "react";
 
@@ -54,13 +55,13 @@ export function UpdateCard() {
       .then((r) => {
         setInfo(r);
         if (!quiet) {
-          if (r.error) toast.error("检查更新失败：" + r.error);
-          else if (r.has_update) toast.success(`发现新版本 ${r.latest}`);
-          else if (r.comparable) toast.success("当前已是最新版本");
+          if (r.error) toast.error(__tr("检查更新失败：") + r.error);
+          else if (r.has_update) toast.success(__tr("发现新版本 ") + r.latest);
+          else if (r.comparable) toast.success(__tr("当前已是最新版本"));
         }
       })
       .catch((e) => {
-        if (!quiet) toast.error("检查更新失败：" + (e as Error).message);
+        if (!quiet) toast.error(__tr("检查更新失败：") + (e as Error).message);
       })
       .finally(() => setChecking(false));
   }, []);
@@ -83,7 +84,7 @@ export function UpdateCard() {
         if (r.ok) {
           const j = (await r.json()) as { version?: string };
           if (j.version && j.version !== fromVersion) {
-            toast.success(`已更新到 ${j.version}，正在重新加载页面`);
+            toast.success(__tr("已更新到 ") + j.version + __tr("，正在重新加载页面"));
             await sleep(800);
             window.location.reload();
             return;
@@ -94,7 +95,7 @@ export function UpdateCard() {
       }
     }
     setRestarting(false);
-    toast.error("等待服务重启超时。请检查后端日志，或确认 noirskala 是通过 start.sh / start.bat 启动的。");
+    toast.error(__tr("等待服务重启超时。请检查后端日志，或确认 noirskala 是通过 start.sh / start.bat 启动的。"));
   }, []);
 
   // 订阅更新进度。SSE 不走 Next 的 /api 重写（那层会缓冲，事件推不出来）。
@@ -112,7 +113,7 @@ export function UpdateCard() {
         if (p.phase === "failed") {
           es.close();
           setBusy(false);
-          toast.error("更新失败：" + (p.error || p.message));
+          toast.error(__tr("更新失败：") + (p.error || p.message));
           return;
         }
         if (p.phase === "staged") {
@@ -134,23 +135,23 @@ export function UpdateCard() {
     if (!info) return;
     const from = info.current;
     const ok = window.confirm(
-      `确定更新到 ${info.latest}？\n\n` +
-        "更新会重启程序，正在运行的任务会被中断。\n" +
+      __tr("确定更新到 ") + info.latest + "？\n\n" +
+        __tr("更新会重启程序，正在运行的任务会被中断。\n") +
         (info.mode === "docker"
-          ? "\n注意：容器内更新只替换程序本身，不会更新镜像里的 playwright / nmap 等工具链；" +
-            "若新版本依赖新工具，请改用 docker compose pull。"
+          ? __tr("\n注意：容器内更新只替换程序本身，不会更新镜像里的 playwright / nmap 等工具链；") +
+            __tr("若新版本依赖新工具，请改用 docker compose pull。")
           : ""),
     );
     if (!ok) return;
 
     setBusy(true);
-    setProgress({ phase: "downloading", percent: 0, message: "准备中…" });
+    setProgress({ phase: "downloading", percent: 0, message: __tr("准备中…") });
     const es = openStream(from);
     api.applyUpdate().catch((e) => {
       es.close();
       setBusy(false);
       setProgress(null);
-      toast.error("启动更新失败：" + (e as Error).message);
+      toast.error(__tr("启动更新失败：") + (e as Error).message);
     });
   };
 
@@ -158,7 +159,7 @@ export function UpdateCard() {
     if (!info) return;
     if (
       !window.confirm(
-        "回滚到上一版本？\n\n程序会重启，正在运行的任务会被中断。\n注意：数据库结构不会回退，旧版本可能无法识别新版写入的数据。",
+        __tr("回滚到上一版本？\n\n程序会重启，正在运行的任务会被中断。\n注意：数据库结构不会回退，旧版本可能无法识别新版写入的数据。"),
       )
     )
       return;
@@ -167,12 +168,12 @@ export function UpdateCard() {
     api
       .rollbackUpdate()
       .then(() => {
-        toast.success("已切换到上一版本，正在重启…");
+        toast.success(__tr("已切换到上一版本，正在重启…"));
         void waitForNewVersion(from);
       })
       .catch((e) => {
         setBusy(false);
-        toast.error("回滚失败：" + (e as Error).message);
+        toast.error(__tr("回滚失败：") + (e as Error).message);
       });
   };
 
@@ -189,13 +190,13 @@ export function UpdateCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <DownloadIcon className="size-4" />
-          版本与更新
+          {__tr("版本与更新")}
         </CardTitle>
-        <CardDescription>从 GitHub 检查并安装新版本。更新会重启程序，正在运行的任务会被中断。</CardDescription>
+        <CardDescription>{__tr("从 GitHub 检查并安装新版本。更新会重启程序，正在运行的任务会被中断。")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">当前版本</span>
+          <span className="text-muted-foreground">{__tr("当前版本")}</span>
           <Badge variant="secondary" className="font-mono">
             {info?.current ?? "…"}
           </Badge>
@@ -204,12 +205,12 @@ export function UpdateCard() {
               <Badge variant="outline" className="font-mono">
                 {info.os}/{info.arch}
               </Badge>
-              <Badge variant="outline">{info.mode === "docker" ? "Docker" : "独立程序"}</Badge>
+              <Badge variant="outline">{info.mode === "docker" ? "Docker" : __tr("独立程序")}</Badge>
             </>
           )}
           {info?.latest && (
             <>
-              <span className="text-muted-foreground">最新版本</span>
+              <span className="text-muted-foreground">{__tr("最新版本")}</span>
               <Badge variant={info.has_update ? "default" : "secondary"} className="font-mono">
                 {info.latest}
               </Badge>
@@ -222,7 +223,7 @@ export function UpdateCard() {
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:underline"
             >
-              更新日志 <ExternalLinkIcon className="size-3" />
+              {__tr("更新日志")} <ExternalLinkIcon className="size-3" />
             </a>
           )}
         </div>
@@ -237,8 +238,8 @@ export function UpdateCard() {
         {info?.error && (
           <p className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive">
             <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />
-            无法连接 GitHub：{info.error}
-            {"　"}可在上方配置全局代理后重试。
+            {__tr("无法连接 GitHub：")}{info.error}
+            {"　"}{__tr("可在上方配置全局代理后重试。")}
           </p>
         )}
 
@@ -247,29 +248,29 @@ export function UpdateCard() {
         {info?.has_update && info.asset_available === false && (
           <p className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive">
             <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />
-            {info.latest} 没有提供 {info.os}/{info.arch} 的发布包（缺少 {info.asset}），无法自动更新。
+            {info.latest} {__tr("没有提供")} {info.os}/{info.arch} {__tr("的发布包（缺少")} {info.asset}{__tr("），无法自动更新。")}
           </p>
         )}
 
         {info?.has_update && info.asset_available !== false && (
           <p className="text-xs text-muted-foreground">
-            将下载 <span className="font-mono">{info.asset}</span>
-            {info.size ? `（${humanSize(info.size)}）` : ""}，校验 SHA256 并冒烟测试后才会替换，失败自动保留当前版本。
+            {__tr("将下载")} <span className="font-mono">{info.asset}</span>
+            {info.size ? `（${humanSize(info.size)}）` : ""}{__tr("，校验 SHA256 并冒烟测试后才会替换，失败自动保留当前版本。")}
           </p>
         )}
 
         {info && !info.has_update && info.comparable && !info.error && (
           <p className="flex items-center gap-2 text-xs text-muted-foreground">
             <CheckCircle2Icon className="size-3.5 text-emerald-600" />
-            当前已是最新版本。
+            {__tr("当前已是最新版本。")}
           </p>
         )}
 
         {info?.mode === "docker" && info.has_update && (
           <p className="text-xs text-muted-foreground">
-            Docker 下的更新只替换程序本身，不更新镜像里的 playwright / nmap 等工具链，且
+            {__tr("Docker 下的更新只替换程序本身，不更新镜像里的 playwright / nmap 等工具链，且")}
             <span className="font-mono"> docker compose up -d </span>
-            重建容器后会退回镜像自带的版本。需要连镜像一起升级请执行
+            {__tr("重建容器后会退回镜像自带的版本。需要连镜像一起升级请执行")}
             <span className="font-mono"> docker compose pull noirskala &amp;&amp; docker compose up -d noirskala</span>
             。
           </p>
@@ -279,7 +280,7 @@ export function UpdateCard() {
           <div className="space-y-1.5">
             <Progress value={pct} className={downloading ? undefined : "animate-pulse"} />
             <p className="text-xs text-muted-foreground">
-              {restarting ? "正在重启并应用新版本，请稍候（页面会自动刷新）…" : progress?.message}
+              {restarting ? __tr("正在重启并应用新版本，请稍候（页面会自动刷新）…") : progress?.message}
             </p>
           </div>
         )}
@@ -287,7 +288,7 @@ export function UpdateCard() {
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={() => check(false)} disabled={checking || busy || restarting}>
             <RefreshCwIcon className={checking ? "size-4 animate-spin" : "size-4"} />
-            检查更新
+            {__tr("检查更新")}
           </Button>
           <Button
             size="sm"
@@ -295,20 +296,19 @@ export function UpdateCard() {
             disabled={busy || restarting || !info?.has_update || info?.asset_available === false}
           >
             <DownloadIcon className="size-4" />
-            {info?.has_update ? `更新到 ${info.latest}` : "立即更新"}
+            {info?.has_update ? __tr("更新到 ") + info.latest : __tr("立即更新")}
           </Button>
           {info?.has_backup && (
             <Button variant="ghost" size="sm" onClick={doRollback} disabled={busy || restarting}>
               <RotateCcwIcon className="size-4" />
-              回滚到上一版本
+              {__tr("回滚到上一版本")}
             </Button>
           )}
         </div>
 
         <p className="text-xs text-muted-foreground">
-          一键更新依赖守护脚本重启程序。请通过 <span className="font-mono">start.sh</span>（Windows 为
-          <span className="font-mono"> start.bat</span>）启动 Noirskala；直接运行 noirskala
-          本体时，程序退出后不会被自动拉起。
+          {__tr("一键更新依赖守护脚本重启程序。请通过")} <span className="font-mono">start.sh</span>{__tr("（Windows 为")}
+          <span className="font-mono"> start.bat</span>{__tr("）启动 Noirskala；直接运行 noirskala 本体时，程序退出后不会被自动拉起。")}
         </p>
       </CardContent>
     </Card>

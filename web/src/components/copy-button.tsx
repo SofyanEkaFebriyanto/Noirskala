@@ -1,4 +1,5 @@
 "use client";
+import { t as __tr } from "@/lib/i18n";
 
 import * as React from "react";
 
@@ -23,8 +24,8 @@ type CopyButtonProps = {
 // 下自动降级(见 copyText)。
 export function CopyButton({
   text,
-  successMessage = "已复制",
-  label = "复制",
+  successMessage = __tr("已复制"),
+  label = __tr("复制"),
   size = "sm",
   variant = "outline",
   className,
@@ -47,7 +48,7 @@ export function CopyButton({
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1500);
     } else {
-      toast.error("复制失败，请手动选择文本复制");
+      toast.error(__tr("复制失败，请手动选择文本复制"));
     }
   }
 

@@ -1,4 +1,5 @@
 "use client";
+import { t as __tr } from "@/lib/i18n";
 
 import * as React from "react";
 
@@ -13,8 +14,8 @@ export const CHAT_SEND_MODE_KEY = "noirskala_chat_send_mode";
 export const DEFAULT_CHAT_SEND_MODE: ChatSendMode = "enter";
 
 export const CHAT_SEND_MODE_OPTIONS: { value: ChatSendMode; label: string }[] = [
-  { value: "enter", label: "Enter 发送，Shift+Enter 换行" },
-  { value: "ctrl-enter", label: "Ctrl+Enter 发送，Enter 换行" },
+  { value: "enter", label: __tr("Enter 发送，Shift+Enter 换行") },
+  { value: "ctrl-enter", label: __tr("Ctrl+Enter 发送，Enter 换行") },
 ];
 
 function parseMode(raw: string | null): ChatSendMode {

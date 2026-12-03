@@ -1,13 +1,14 @@
+import { t as __tr } from "@/lib/i18n";
 export const mentionKinds = [
-  { kind: "finding", label: "漏洞", alias: "finding" },
-  { kind: "asset", label: "资产", alias: "asset" },
-  { kind: "company", label: "企业", alias: "company" },
-  { kind: "endpoint", label: "接口", alias: "api" },
+  { kind: "finding", label: __tr("漏洞"), alias: "finding" },
+  { kind: "asset", label: __tr("资产"), alias: "asset" },
+  { kind: "company", label: __tr("企业"), alias: "company" },
+  { kind: "endpoint", label: __tr("接口"), alias: "api" },
   { kind: "ip", label: "IP", alias: "ip" },
-  { kind: "app", label: "应用", alias: "app" },
-  { kind: "root_domain", label: "域名", alias: "domain" },
-  { kind: "subdomain", label: "子域名", alias: "subdomain" },
-  { kind: "service", label: "服务", alias: "service" },
+  { kind: "app", label: __tr("应用"), alias: "app" },
+  { kind: "root_domain", label: __tr("域名"), alias: "domain" },
+  { kind: "subdomain", label: __tr("子域名"), alias: "subdomain" },
+  { kind: "service", label: __tr("服务"), alias: "service" },
 ] as const;
 
 export type MentionKind = (typeof mentionKinds)[number]["kind"];
@@ -43,7 +44,7 @@ export function mentionSearch(query: string) {
 }
 
 export function mentionToken(item: ChatMention) {
-  const kind = mentionKinds.find((entry) => entry.kind === item.kind)?.label ?? "资产";
+  const kind = mentionKinds.find((entry) => entry.kind === item.kind)?.label ?? __tr("资产");
   const label = item.label
     .replace(/[[\]]/g, (char) => (char === "[" ? "（" : "）"))
     .replace(/\s+/g, " ")
