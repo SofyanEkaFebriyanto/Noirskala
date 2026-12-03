@@ -12956,5 +12956,57 @@ export const DICT: Record<string, { id: string; en: string }> = {
  "」。\n目标：{{.Goal}}\n资产概览：{{.AssetSummary}}\n路线提示：{{.RouteHint}}\n请基于以上信息推进探索，并通过工具把结果写回图。": {
   "id": "」。\nTujuan: {{.Goal}}\nRingkasan aset: {{.AssetSummary}}\nPetunjuk rute: {{.RouteHint}}\nLanjutkan eksplorasi berdasarkan info di atas, dan tulis hasilnya kembali ke graf melalui alat.",
   "en": "」。\nGoal: {{.Goal}}\nAsset summary: {{.AssetSummary}}\nRoute hint: {{.RouteHint}}\nContinue exploring based on the info above, and write the results back to the graph via tools."
+ },
+ "API 越权专项": {
+  "id": "Khusus Pelanggaran Otorisasi API",
+  "en": "API Privilege Escalation Special"
+ },
+ "frontier 开放": {
+  "id": "frontier terbuka",
+  "en": "Frontier open"
+ },
+ "shop 商城 Fastjson 反序列化远程命令执行": {
+  "id": "Eksekusi perintah jarak jauh melalui deserialisasi Fastjson di toko shop",
+  "en": "Remote Command Execution via Fastjson Deserialization in Shop Store"
+ },
+ "侦察机器人（自定义）": {
+  "id": "Robot pengintai (kustom)",
+  "en": "Recon Robot (Custom)"
+ },
+ "全局配置": {
+  "id": "Konfigurasi global",
+  "en": "Global Configuration"
+ },
+ "内网域控 DC01 完全控制（Domain Admin）": {
+  "id": "Kontrol penuh atas domain controller (DC) jaringan internal DC01 (Domain Admin)",
+  "en": "Full control of internal domain controller DC01 (Domain Admin)"
+ },
+ "外部 Web 渗透": {
+  "id": "Penetrasi Web Eksternal",
+  "en": "External Web Penetration"
+ },
+ "官网搜索接口报错型 SQL 注入": {
+  "id": "Injeksi SQL tipe kesalahan pada antarmuka pencarian situs web resmi",
+  "en": "Error-based SQL Injection in the Official Website Search Interface"
+ },
+ "按类型": {
+  "id": "Berdasarkan jenis",
+  "en": "By type"
+ },
+ "本任务": {
+  "id": "Tugas ini",
+  "en": "This task"
+ },
+ "本任务全部意图": {
+  "id": "Semua intent tugas ini",
+  "en": "All intents of this task"
+ },
+ "目标拆解器": {
+  "id": "Pengurai target",
+  "en": "Target Decomposer"
+ },
+ "规划者": {
+  "id": "Perencana",
+  "en": "Planner"
  }
 };

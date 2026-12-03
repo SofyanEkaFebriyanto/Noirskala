@@ -320,7 +320,7 @@ function AddTaskAssetsSheet({
             onValueChange={setScopeText}
             parsed={parsedScope}
             label={__tr("测试资产与范围")}
-            description="每行一条，自动识别域名、IP、CIDR、ICP 备案和关键词。"
+            description={__tr("每行一条，自动识别域名、IP、CIDR、ICP 备案和关键词。")}
           />
         </div>
         <SheetFooter>

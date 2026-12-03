@@ -179,9 +179,9 @@ function advanceMockRetests() {
     if (Date.now() - Date.parse(retest.created_at) < 15000) continue;
     retest.status = "completed";
     retest.verdict = "inconclusive";
-    retest.summary = "演示环境未执行真实验证，无法确认漏洞当前状态。";
+    retest.summary = __tr("演示环境未执行真实验证，无法确认漏洞当前状态。");
     retest.evidence =
-      "### 演示记录\n\n已关联原漏洞。此环境未连接真实 Agent，也未向目标发送请求；请在实际部署中执行复测。";
+      __tr("### 演示记录\n\n已关联原漏洞。此环境未连接真实 Agent，也未向目标发送请求；请在实际部署中执行复测。");
     retest.finished_at = new Date().toISOString();
     mockRetestMessages[retest.conversation_id].push({
       seq: 3,
@@ -199,7 +199,7 @@ function stopMockRetest(conversationID: number) {
     if (retest.conversation_id !== conversationID || !["pending", "running"].includes(retest.status)) continue;
     retest.status = "stopped";
     retest.finished_at = new Date().toISOString();
-    retest.error = "演示复测已停止";
+    retest.error = __tr("演示复测已停止");
   }
 }
 const mockIntents = structuredClone(D.intents);
@@ -333,14 +333,14 @@ function mockArchiveTask(taskID: string): MockTaskArchive {
   setTimeout(() => {
     if (archive.state !== "archive_queued") return;
     archive.state = "archiving";
-    archive.phase = "压缩任务数据";
+    archive.phase = __tr("压缩任务数据");
     archive.progress = 55;
     archive.updated_at = new Date().toISOString();
   }, 100);
   setTimeout(() => {
     if (archive.state !== "archiving" && archive.state !== "archive_queued") return;
     archive.state = "ready";
-    archive.phase = "归档完成";
+    archive.phase = __tr("归档完成");
     archive.progress = 100;
     archive.archived_at = new Date().toISOString();
     archive.updated_at = archive.archived_at;
@@ -361,14 +361,14 @@ function mockArchiveTask(taskID: string): MockTaskArchive {
 function mockRestoreArchive(archive: MockTaskArchive): void {
   if (archive.state !== "ready" && archive.state !== "restore_failed") throw new Error(__tr("当前归档状态不可还原"));
   archive.state = "restore_queued";
-  archive.phase = "等待还原";
+  archive.phase = __tr("等待还原");
   archive.progress = 0;
   archive.error = undefined;
   archive.updated_at = new Date().toISOString();
   setTimeout(() => {
     if (archive.state !== "restore_queued") return;
     archive.state = "restoring";
-    archive.phase = "恢复任务数据";
+    archive.phase = __tr("恢复任务数据");
     archive.progress = 60;
     archive.updated_at = new Date().toISOString();
   }, 100);
@@ -399,14 +399,14 @@ function mockDeleteArchive(archive: MockTaskArchive): void {
   );
   if (dependent) throw new Error(__tr("归档仍被任务 #") + dependent.task_id + __tr(" 依赖，无法永久删除"));
   archive.state = "delete_queued";
-  archive.phase = "等待永久删除";
+  archive.phase = __tr("等待永久删除");
   archive.progress = 0;
   archive.error = undefined;
   archive.updated_at = new Date().toISOString();
   setTimeout(() => {
     if (archive.state !== "delete_queued") return;
     archive.state = "deleting";
-    archive.phase = "删除归档包";
+    archive.phase = __tr("删除归档包");
     archive.progress = 70;
   }, 100);
   setTimeout(() => {
@@ -840,7 +840,7 @@ function mockRoleResolution(task: Task, agentKey: "mainagent" | "planner" | "wor
   const globalProfile = D.llmProfiles.find((item) => item.is_default);
   if (globalProfile) return mockProfileResolution(Number(globalProfile.id), "global_profile");
   return {
-    name: "全局配置",
+    name: __tr("全局配置"),
     format: D.llmConfig.provider,
     model: D.llmConfig.model,
     source: "environment",

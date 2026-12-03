@@ -235,8 +235,8 @@ export function AssetTree({
   );
 
   let emptyHint = __tr("当前筛选下没有关联到资产的发现。");
-  if (loading) emptyHint = "加载中…";
-  else if (searching) emptyHint = "没有匹配的资产。";
+  if (loading) emptyHint = __tr("加载中…");
+  else if (searching) emptyHint = __tr("没有匹配的资产。");
 
   const rows: React.ReactNode[] = [];
   const pushRows = (list: TreeNode[]) => {

@@ -1046,7 +1046,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         {/* 资产分布 */}
         <Card className="p-4">
-          <SectionTitle icon={NetworkIcon} sub="按类型">
+          <SectionTitle icon={NetworkIcon} sub={__tr("按类型")}>
             {__tr("资产分布")}
           </SectionTitle>
 

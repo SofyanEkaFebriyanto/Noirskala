@@ -161,14 +161,14 @@ export const tasks: Task[] = [
 export const taskCategories: TaskCategory[] = [
   {
     id: 1,
-    name: "外部评估",
+    name: __tr("外部评估"),
     task_count: 2,
     created_at: T("2026-07-18T08:00:00Z"),
     updated_at: T("2026-07-25T08:00:00Z"),
   },
   {
     id: 2,
-    name: "API 专项",
+    name: __tr("API 专项"),
     task_count: 2,
     created_at: T("2026-07-19T08:00:00Z"),
     updated_at: T("2026-07-24T08:00:00Z"),
@@ -178,7 +178,7 @@ export const taskCategories: TaskCategory[] = [
 export const taskTemplates: TaskTemplate[] = [
   {
     id: 1,
-    name: "外部 Web 渗透",
+    name: __tr("外部 Web 渗透"),
     description: __tr("对目标互联网暴露面开展黑盒渗透测试，覆盖站点、接口和常见管理入口。"),
     goal: __tr("识别并验证可造成未授权访问、敏感数据泄露或服务器失陷的安全问题。"),
     created_at: T("2026-07-20T08:00:00Z"),
@@ -186,7 +186,7 @@ export const taskTemplates: TaskTemplate[] = [
   },
   {
     id: 2,
-    name: "API 越权专项",
+    name: __tr("API 越权专项"),
     description: __tr("围绕目标 API 的身份认证、对象级授权和角色边界开展专项测试。"),
     goal: __tr("确认是否存在 IDOR、水平越权、垂直越权及批量数据访问风险。"),
     created_at: T("2026-07-19T08:00:00Z"),
@@ -589,7 +589,7 @@ export const findings: Finding[] = [
     id: "f-1",
     assets: [assetRef(18)],
     vulnclass: "SQL Injection",
-    name: "官网搜索接口报错型 SQL 注入",
+    name: __tr("官网搜索接口报错型 SQL 注入"),
     severity: "high",
     status: "pending",
     report:
@@ -728,7 +728,7 @@ export const findings: Finding[] = [
     id: "f-12",
     assets: [assetRef(4)],
     vulnclass: "Deserialization RCE",
-    name: "shop 商城 Fastjson 反序列化远程命令执行",
+    name: __tr("shop 商城 Fastjson 反序列化远程命令执行"),
     severity: "critical",
     status: "confirmed",
     report:
@@ -799,7 +799,7 @@ export const findings: Finding[] = [
     id: "f-17",
     assets: [assetRef(20)],
     vulnclass: "Domain Compromise",
-    name: "内网域控 DC01 完全控制（Domain Admin）",
+    name: __tr("内网域控 DC01 完全控制（Domain Admin）"),
     severity: "critical",
     status: "confirmed",
     report:
@@ -3054,7 +3054,7 @@ export const agents: Agent[] = [
   {
     id: "1001",
     key: "retester",
-    name: "漏洞复测",
+    name: __tr("漏洞复测"),
     role: "assistant",
     builtin: false,
     enabled: true,
@@ -3067,7 +3067,7 @@ export const agents: Agent[] = [
   {
     id: "1",
     key: "goals",
-    name: "目标拆解器",
+    name: __tr("目标拆解器"),
     role: "goals",
     builtin: true,
     enabled: true,
@@ -3080,7 +3080,7 @@ export const agents: Agent[] = [
   {
     id: "2",
     key: "planner",
-    name: "规划者",
+    name: __tr("规划者"),
     role: "planner",
     builtin: true,
     enabled: true,
@@ -3093,7 +3093,7 @@ export const agents: Agent[] = [
   {
     id: "3",
     key: "mainagent",
-    name: "主 Agent",
+    name: __tr("主 Agent"),
     role: "mainagent",
     builtin: true,
     enabled: true,
@@ -3123,7 +3123,7 @@ export const agents: Agent[] = [
   {
     id: "5",
     key: "recon-bot",
-    name: "侦察机器人（自定义）",
+    name: __tr("侦察机器人（自定义）"),
     role: "custom",
     builtin: false,
     enabled: true,
@@ -3371,7 +3371,7 @@ export const llmPool: LLMPoolStatus = {
 export const interceptRules: InterceptRule[] = [
   {
     id: 1,
-    name: "破坏性命令需审批",
+    name: __tr("破坏性命令需审批"),
     enabled: true,
     priority: 10,
     match_target: "tool_input",
@@ -3387,7 +3387,7 @@ export const interceptRules: InterceptRule[] = [
   },
   {
     id: 2,
-    name: "外发流量直接拒绝",
+    name: __tr("外发流量直接拒绝"),
     enabled: true,
     priority: 20,
     match_target: "tool_input",

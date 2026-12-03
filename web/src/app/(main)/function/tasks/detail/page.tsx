@@ -101,10 +101,10 @@ function TaskLLMControl({ task, profiles, onUpdated }: { task: Task; profiles: L
     .filter(Boolean)
     .join(" · ");
   let editorDescription = __tr("调整顺序或当前配置后，将从下一次 LLM 调用开始生效。");
-  if (terminal) editorDescription = "任务已结束，改动只影响后续的主 Agent 对话。";
+  if (terminal) editorDescription = __tr("任务已结束，改动只影响后续的主 Agent 对话。");
   let saveLabel = __tr("保存");
-  if (exhausted) saveLabel = "保存并重置";
-  if (saving) saveLabel = "保存中";
+  if (exhausted) saveLabel = __tr("保存并重置");
+  if (saving) saveLabel = __tr("保存中");
 
   const syncDraft = React.useCallback(() => {
     const next = taskProfileIDs(task);
@@ -335,7 +335,7 @@ function TaskDetailInner() {
   } else if (paused) {
     controlVariant = "default";
     controlIcon = <PlayIcon data-icon="inline-start" />;
-    controlLabel = "恢复";
+    controlLabel = __tr("恢复");
   }
   const archiveTrigger = (
     <Button

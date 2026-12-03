@@ -1043,9 +1043,9 @@ export function OverviewTab({ taskId }: { taskId: string }) {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        <StatCard label={__tr("待领意图")} value={open.length} icon={ShieldCheckIcon} sub="frontier 开放" />
-        <StatCard label={__tr("确认发现")} value={taskFindings.length} icon={BugIcon} sub="本任务" />
-        <StatCard label={__tr("意图总数")} value={intents.length} icon={AlertTriangleIcon} sub="本任务全部意图" />
+        <StatCard label={__tr("待领意图")} value={open.length} icon={ShieldCheckIcon} sub={__tr("frontier 开放")} />
+        <StatCard label={__tr("确认发现")} value={taskFindings.length} icon={BugIcon} sub={__tr("本任务")} />
+        <StatCard label={__tr("意图总数")} value={intents.length} icon={AlertTriangleIcon} sub={__tr("本任务全部意图")} />
       </div>
     </div>
   );

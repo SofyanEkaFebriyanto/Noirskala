@@ -410,7 +410,7 @@ export function FindingsTable({
                             {reports[rowKey]?.status === "done" && reports[rowKey]?.text.trim() && (
                               <CopyButton
                                 text={reports[rowKey]?.text}
-                                successMessage="已复制详细报告"
+                                successMessage={__tr("已复制详细报告")}
                                 variant="ghost"
                                 className="h-6 px-2 text-xs"
                               />

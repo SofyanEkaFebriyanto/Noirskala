@@ -290,7 +290,7 @@ export default function NotifyPage() {
 
       {meta && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          <StatTile label={__tr("渠道")} value={`${meta.stats.channels_on} / ${meta.stats.channels}`} hint="启用 / 总数" />
+          <StatTile label={__tr("渠道")} value={`${meta.stats.channels_on} / ${meta.stats.channels}`} hint={__tr("启用 / 总数")} />
           <StatTile label={__tr("今日送达")} value={String(meta.stats.sent_today)} />
           <StatTile label={__tr("待发送")} value={String(meta.stats.pending)} />
           <StatTile label={__tr("失败")} value={String(meta.stats.failed)} tone={meta.stats.failed > 0 ? "red" : undefined} />
